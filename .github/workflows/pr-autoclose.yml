@@ -1,0 +1,41 @@
+name: Close autobuild PRs
+on:
+  pull_request:
+    paths:
+      - .github/workflows/build.yml
+    types:
+      - opened
+
+env:
+  PR_NUMBER: ${{ github.event.number }}
+
+jobs:
+  close-pr:
+    # The if condition is checking for first-time contributors.
+    # Apparently checking for FIRST_TIMER or FIRST_TIME_CONTRIBUTOR
+    # directly doesn't work, so instead we check if the author isn't
+    # all the other association types.
+    runs-on: ubuntu-latest
+    if: >-
+      (github.event.pull_request.author_association != 'COLLABORATOR') &&
+      (github.event.pull_request.author_association != 'CONTRIBUTOR') &&
+      (github.event.pull_request.author_association != 'MANNEQUIN') &&
+      (github.event.pull_request.author_association != 'MEMBER') &&
+      (github.event.pull_request.author_association != 'OWNER')
+    permissions:
+      issues: write
+      pull_request: write
+    steps:
+      - name: Add label
+        run: gh pr edit "$PR_NUMBER" --add-label invalid
+
+      - name: Close PR
+        run: gh pr close "$PR_NUMBER" --comment "$COMMENT"
+        env:
+          COMMENT: >
+            Due to spam, we do not accept PRs that modify the autobuild workflow.
+            
+            If your intention is to enable the Plus DLC on autobuilds, this is not allowed in the project's license. Please manually build the decompilation instead.
+
+      - name: Lock PR
+        run: gh pr lock "$PR_NUMBER" --reason spam
