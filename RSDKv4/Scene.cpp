@@ -773,16 +773,21 @@ void LoadStageFiles(void)
                 SetObjectTypeName(strBuffer, scriptID + i);
             }
 
-#if RETRO_USE_MOD_LOADER && RETRO_USE_COMPILER
-            if (!loadGlobalScripts)
-                modObjCount = modObjCountStore;
+#if RETRO_USE_MOD_LOADER
             GetFileInfo(&info);
             CloseFile();
+            Engine.LoadXMLSoundFX(true);
+#if RETRO_USE_COMPILER
+            if (!loadGlobalScripts)
+                modObjCount = modObjCountStore;
             Engine.LoadXMLObjects(true);
             SetFileInfo(&info);
             for (byte i = 0; i < modObjCount - modObjCountStore; ++i) {
                 SetObjectTypeName(modTypeNames[modObjCountStore + i], (scriptID + stageObjectCount) + i);
             }
+#else
+            SetFileInfo(&info);
+#endif
 #endif
 
 #if RETRO_USE_COMPILER
@@ -869,7 +874,6 @@ void LoadStageFiles(void)
     else {
         PrintLog("Reloading Scene %s - %s", stageListNames[activeStageList], stageList[activeStageList][stageListPosition].name);
     }
-    Engine.LoadXMLSoundFX(true);
     Engine.LoadXMLPalettes(true);
     LoadStageChunks();
     for (int i = 0; i < TRACK_COUNT; ++i) SetMusicTrack("", i, false, 0);
