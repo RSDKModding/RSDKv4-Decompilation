@@ -156,6 +156,7 @@ bool LoadMod(ModInfo *info, std::string modsPath, std::string folder, bool activ
     info->author  = "";
     info->version = "";
     info->folder  = "";
+    info->id      = "";
     info->active  = false;
 
     const std::string modDir = modsPath + "/" + folder;
@@ -170,6 +171,7 @@ bool LoadMod(ModInfo *info, std::string modsPath, std::string folder, bool activ
         info->author  = "Unknown Author";
         info->version = "1.0.0";
         info->folder  = folder;
+        info->id      = folder;
 
         char infoBuf[0x100];
         // Name
@@ -192,6 +194,11 @@ bool LoadMod(ModInfo *info, std::string modsPath, std::string folder, bool activ
         modSettings.GetString("", "Version", infoBuf);
         if (!StrComp(infoBuf, ""))
             info->version = infoBuf;
+        // ModID
+        StrCopy(infoBuf, "");
+        modSettings.GetString("", "ModID", infoBuf);
+        if (!StrComp(infoBuf, ""))
+            info->id = infoBuf;
 
         info->active = active;
 
@@ -508,10 +515,10 @@ void GetModVersion(int *textMenu, int *highlight, uint *id, int *unused)
     AddTextMenuEntry(menu, modList[*id].version.c_str());
 }
 
-void GetModID(int *unused, const char *modFolder)
+void GetModID(int *unused, const char *modID)
 {
     for (int n = 0; n < (int)modList.size(); ++n) {
-        if (modList[n].folder == modFolder) {
+        if (modList[n].id == modID) {
             scriptEng.checkResult = n;
             return;
         }

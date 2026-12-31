@@ -19,6 +19,7 @@ struct ModInfo {
     std::string version;
     std::map<std::string, std::string> fileMap;
     std::string folder;
+    std::string id;
     bool useScripts;
     bool skipStartMenu;
     int disableFocusPause;
@@ -56,7 +57,7 @@ void GetModName(int *textMenu, int *highlight, uint *id, int *unused);
 void GetModDescription(int *textMenu, int *highlight, uint *id, int *unused);
 void GetModAuthor(int *textMenu, int *highlight, uint *id, int *unused);
 void GetModVersion(int *textMenu, int *highlight, uint *id, int *unused);
-void GetModID(int *unused, const char *modFolder);
+void GetModID(int *unused, const char *modID);
 void GetModActive(uint *id, int *unused);
 void SetModActive(uint *id, int *active);
 void MoveMod(uint *id, int *up);
