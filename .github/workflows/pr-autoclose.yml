@@ -28,16 +28,13 @@ jobs:
       issues: write
       pull-requests: write
     steps:
-      - name: Add label
-        run: gh pr edit ${{ github.event.number }} --repo ${{ github.repository }} --add-label invalid
-
       - name: Close PR
         run: gh pr close ${{ github.event.number }} --repo ${{ github.repository }} --comment "$COMMENT"
         env:
           COMMENT: >
             Due to spam, we do not accept PRs that modify the autobuild workflow.
 
-            If your intention is to enable the Plus DLC on autobuilds, this is not allowed in the project's license. Please manually build the decompilation instead.
+            If your intention is to enable the Plus DLC on autobuilds, that is not allowed in the project's license. Please manually build the decompilation instead.
 
       - name: Lock PR
         run: gh pr lock ${{ github.event.number }} --repo ${{ github.repository }} --reason spam
